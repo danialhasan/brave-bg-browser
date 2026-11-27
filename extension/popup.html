@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AGY Brave BG</title>
+    <style>
+      :root {
+        --bg: #0b1220;
+        --surface: #131e33;
+        --surface-2: #1b2942;
+        --border: rgba(148, 163, 184, 0.16);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --ok-bg: rgba(16, 185, 129, 0.18);
+        --ok-fg: #6ee7b7;
+        --warn-bg: rgba(245, 158, 11, 0.2);
+        --warn-fg: #fcd34d;
+        --down-bg: rgba(239, 68, 68, 0.18);
+        --down-fg: #fca5a5;
+        --neutral-bg: rgba(148, 163, 184, 0.16);
+        --neutral-fg: #cbd5e1;
+        --accent: #f97316;
+        --accent-hover: #ea580c;
+        --blue: #38bdf8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 340px;
+        margin: 0;
+        padding: 14px;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        font-size: 12.5px;
+        line-height: 1.4;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .title {
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: -0.01em;
+      }
+
+      .version {
+        font-size: 10.5px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .badge {
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .badge.neutral {
+        background: var(--neutral-bg);
+        color: var(--neutral-fg);
+      }
+      .badge.ok {
+        background: var(--ok-bg);
+        color: var(--ok-fg);
+      }
+      .badge.paused {
+        background: var(--warn-bg);
+        color: var(--warn-fg);
+      }
+      .badge.down {
+        background: var(--down-bg);
+        color: var(--down-fg);
+      }
+
+      .icon-btn {
+        background: var(--surface);
+        color: var(--muted);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      .icon-btn:hover {
+        color: var(--text);
+        background: var(--surface-2);
+      }
+
+      .banner {
+        display: none;
+        padding: 8px 10px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        font-size: 11.5px;
+      }
+      .banner.visible {
+        display: block;
+      }
+      .banner.warn {
+        background: var(--warn-bg);
+        color: var(--warn-fg);
+        border: 1px solid rgba(245, 158, 11, 0.35);
+      }
+      .banner.err {
+        background: var(--down-bg);
+        color: var(--down-fg);
+        border: 1px solid rgba(239, 68, 68, 0.35);
+      }
+
+      .controls {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      button.btn {
+        flex: 1;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.12s ease, opacity 0.12s ease;
+      }
+      button.btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      button.btn-primary {
+        background: var(--accent);
+        color: #fff;
+      }
+      button.btn-primary:hover:not(:disabled) {
+        background: var(--accent-hover);
+      }
+      button.btn-resume {
+        background: #059669;
+        color: #fff;
+      }
+      button.btn-resume:hover:not(:disabled) {
+        background: #047857;
+      }
+      button.btn-pause {
+        background: #d97706;
+        color: #fff;
+      }
+      button.btn-pause:hover:not(:disabled) {
+        background: #b45309;
+      }
+      button.btn-secondary {
+        background: var(--surface-2);
+        color: #e2e8f0;
+        border-color: var(--border);
+      }
+      button.btn-secondary:hover:not(:disabled) {
+        background: #253654;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 9px 10px;
+        margin-bottom: 10px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 6px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+
+      .current-tab {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .tab-info {
+        min-width: 0;
+        flex: 1;
+      }
+      .tab-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .tab-sub {
+        font-size: 11px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 1px 6px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 600;
+        margin-left: 4px;
+        vertical-align: middle;
+      }
+      .pill.agent {
+        background: rgba(56, 189, 248, 0.16);
+        color: #7dd3fc;
+      }
+      .pill.locked {
+        background: rgba(239, 68, 68, 0.18);
+        color: #fca5a5;
+      }
+      .pill.ro {
+        background: rgba(245, 158, 11, 0.18);
+        color: #fcd34d;
+      }
+      .pill.blocked {
+        background: rgba(239, 68, 68, 0.22);
+        color: #fda4af;
+      }
+      .pill.dbg {
+        background: rgba(249, 115, 22, 0.22);
+        color: #fdba74;
+      }
+
+      .mini-btn {
+        background: var(--surface-2);
+        color: #e2e8f0;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 4px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .mini-btn:hover:not(:disabled) {
+        background: #293c5c;
+      }
+      .mini-btn.lock-active {
+        background: rgba(239, 68, 68, 0.2);
+        color: #fca5a5;
+        border-color: rgba(239, 68, 68, 0.4);
+      }
+
+      .list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        max-height: 150px;
+        overflow-y: auto;
+      }
+
+      .tab-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 6px 7px;
+        background: rgba(15, 23, 42, 0.55);
+        border-radius: 7px;
+        border: 1px solid rgba(148, 163, 184, 0.1);
+      }
+
+      .row-actions {
+        display: flex;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+
+      .empty {
+        font-size: 11.5px;
+        color: var(--muted);
+        padding: 2px 0;
+      }
+
+      .activity-item {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px;
+        font-size: 11px;
+        padding: 3px 0;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      }
+      .activity-item:last-child {
+        border-bottom: 0;
+      }
+      .activity-left {
+        min-width: 0;
+        flex: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .act-method {
+        font-weight: 600;
+        color: var(--text);
+      }
+      .act-origin {
+        color: var(--muted);
+      }
+      .act-meta {
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+        flex-shrink: 0;
+      }
+      .act-err {
+        color: var(--down-fg);
+      }
+
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        font-size: 10.5px;
+        color: var(--muted);
+        padding-top: 4px;
+      }
+
+      .link-btn {
+        background: none;
+        border: 0;
+        color: var(--blue);
+        font-size: 10.5px;
+        padding: 0;
+        cursor: pointer;
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="brand">
+        <span class="title">AGY Brave BG</span>
+        <span id="version" class="version">v0.3.0</span>
+      </div>
+      <div class="header-right">
+        <span id="badge" class="badge neutral">Checking...</span>
+        <button id="refreshIcon" class="icon-btn" type="button" title="Reconnect to bridge daemon">&#8635;</button>
+      </div>
+    </div>
+
+    <div id="banner" class="banner"></div>
+
+    <div class="controls">
+      <button id="primaryAction" class="btn btn-secondary" type="button" disabled>Loading...</button>
+      <button id="detachAll" class="btn btn-secondary" type="button" disabled>Detach All</button>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <span>Active Tab Protection</span>
+        <span id="activeTier"></span>
+      </div>
+      <div class="current-tab">
+        <div class="tab-info">
+          <div id="activeTitle" class="tab-title">Checking active tab...</div>
+          <div id="activeOrigin" class="tab-sub"></div>
+        </div>
+        <button id="lockActive" class="mini-btn" type="button" disabled>Lock</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <span id="tabsHeading">Controlled &amp; Locked Tabs</span>
+        <span id="idleNote">90s auto-detach</span>
+      </div>
+      <div id="tabList" class="list">
+        <div class="empty">None active</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <span>Recent Agent Activity</span>
+        <button id="clearActivity" class="link-btn" type="button">Clear</button>
+      </div>
+      <div id="activityList" class="list">
+        <div class="empty">No recent actions</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span id="endpointLine">127.0.0.1:43117</span>
+      <span>Pause: Alt+Shift+P</span>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

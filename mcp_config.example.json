@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "brave-bg-browser": {
+      "command": "node",
+      "args": [
+        "/ABSOLUTE/PATH/TO/brave-bg-browser/server/dist/mcp-cli.js"
+      ]
+    }
+  }
+}

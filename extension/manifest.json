@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Antigravity Brave Background Bridge",
+  "short_name": "AGY Brave BG",
+  "version": "0.3.0",
+  "description": "True zero-focus-steal background-tab automation bridge for AI agents over localhost WebSocket with human kill-switch, origin guardrails, and live observability.",
+  "permissions": [
+    "tabs",
+    "debugger",
+    "scripting",
+    "alarms",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "AGY Brave BG — Checking status",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "128": "icons/icon-128.png"
+    }
+  },
+  "commands": {
+    "toggle-pause": {
+      "suggested_key": {
+        "default": "Alt+Shift+P",
+        "mac": "Alt+Shift+P"
+      },
+      "description": "Pause or resume background agent automation immediately"
+    }
+  },
+  "icons": {
+    "128": "icons/icon-128.png"
+  }
+}

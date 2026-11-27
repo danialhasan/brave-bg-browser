@@ -1,0 +1,11 @@
+node_modules/
+server/dist/
+.auth-token
+.extension-id
+.daemon.pid
+extension/local-config.json
+mcp_config.json
+screenshots/
+*.log
+*.tmp
+.DS_Store

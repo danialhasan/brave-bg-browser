@@ -1,0 +1,13 @@
+{
+  "name": "brave-bg-browser",
+  "displayName": "Brave Background Browser",
+  "version": "0.3.0",
+  "description": "True zero-focus-steal background tab automation for your live signed-in Brave Browser via a Manifest V3 extension and EffectTS MCP bridge.",
+  "logo": "assets/logo.svg",
+  "author": "Danial Hasan",
+  "suggestedPrompts": [
+    "List my open Brave tabs without switching focus",
+    "Inspect a background Brave tab with a semantic DOM snapshot",
+    "Click or fill a control inside a background Brave tab without interrupting my active tab"
+  ]
+}
